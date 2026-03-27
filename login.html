@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Signup - Student Task Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body style="background: var(--background);">
+
+    <!-- Background Decoration -->
+    <div class="bg-blobs">
+        <div class="blob blob-1" style="opacity: 0.3; top: -20%; left: -10%;"></div>
+        <div class="blob blob-2" style="opacity: 0.3; bottom: -20%; right: -20%;"></div>
+    </div>
+
+    <!-- Navigation (Simplified for auth screen) -->
+    <nav class="navbar" style="padding: 1.5rem 5%;">
+        <a href="index.html" class="logo">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Task<span>Manager</span>
+        </a>
+    </nav>
+
+    <div class="auth-container">
+        <div class="auth-box glass-card animate-fade-in" id="authBox">
+            <div class="auth-header" id="authHeader">
+                <h1>Welcome Back</h1>
+                <p>Log in to manage your assignments.</p>
+            </div>
+            
+            <button class="btn btn-google" style="justify-content: center;">
+                <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" width="20" height="20">
+                Continue with Google
+            </button>
+            
+            <div class="divider"><span>OR</span></div>
+            
+            <form id="authForm">
+                <div class="form-group" id="nameGroup" style="display: none;">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" placeholder="e.g. John Doe">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-input" placeholder="you@example.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" placeholder="••••••••" required>
+                </div>
+                
+                <div style="display: flex; justify-content: space-between; margin-bottom: 1.5rem; font-size: 0.875rem;">
+                    <label style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-muted); cursor: pointer;">
+                        <input type="checkbox" style="accent-color: var(--primary);"> Remember me
+                    </label>
+                    <a href="#" style="color: var(--primary); text-decoration: none;" id="forgotPwd">Forgot password?</a>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;" id="submitBtn">Log In</button>
+            </form>
+            
+            <div class="auth-footer">
+                <span id="toggleText">Don't have an account?</span> 
+                <a href="#" id="toggleAuth">Sign Up</a>
+            </div>
+            
+            <div style="text-align: center; margin-top: 1.5rem;">
+                <a href="index.html" style="color: var(--text-muted); font-size: 0.85rem; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Simple JS to toggle login/signup -->
+    <script>
+        const toggleAuth = document.getElementById('toggleAuth');
+        const authHeader = document.getElementById('authHeader');
+        const nameGroup = document.getElementById('nameGroup');
+        const submitBtn = document.getElementById('submitBtn');
+        const toggleText = document.getElementById('toggleText');
+        const forgotPwd = document.getElementById('forgotPwd');
+        let isLogin = true;
+
+        toggleAuth.addEventListener('click', (e) => {
+            e.preventDefault();
+            isLogin = !isLogin;
+            
+            if (isLogin) {
+                authHeader.innerHTML = '<h1>Welcome Back</h1><p>Log in to manage your assignments.</p>';
+                nameGroup.style.display = 'none';
+                submitBtn.innerText = 'Log In';
+                toggleText.innerText = "Don't have an account?";
+                toggleAuth.innerText = "Sign Up";
+                forgotPwd.style.display = 'block';
+            } else {
+                authHeader.innerHTML = '<h1>Create Account</h1><p>Join the best student task manager.</p>';
+                nameGroup.style.display = 'block';
+                submitBtn.innerText = 'Sign Up';
+                toggleText.innerText = "Already have an account?";
+                toggleAuth.innerText = "Log In";
+                forgotPwd.style.display = 'none';
+            }
+        });
+        
+        document.getElementById('authForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            let name = "Student";
+            if (!isLogin) {
+                const nameInput = document.querySelector('#nameGroup input').value;
+                if (nameInput) name = nameInput;
+            } else {
+                const emailInput = document.querySelector('input[type="email"]').value;
+                if (emailInput) name = emailInput.split('@')[0];
+            }
+            // Capitalize first letter properly
+            name = name.charAt(0).toUpperCase() + name.slice(1);
+            localStorage.setItem('userName', name);
+
+            // Simulate login/signup success by redirecting to dashboard
+            window.location.href = 'dashboard.html';
+        });
+    </script>
+</body>
+</html>

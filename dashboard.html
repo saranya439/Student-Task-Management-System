@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Student Task Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/lucide@latest/style.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="index.html" class="logo" style="margin-bottom: 2rem;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                Task<span>Manager</span>
+            </a>
+            
+            <nav class="sidebar-nav" id="sidebarNav">
+                <a href="#" class="sidebar-link active" data-view="dashboardView">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                    Dashboard
+                </a>
+                <a href="#" class="sidebar-link" data-view="pendingView">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    Tasks Pending
+                </a>
+                <a href="#" class="sidebar-link" data-view="completedView">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    Tasks Completed
+                </a>
+                <a href="#" class="sidebar-link" data-view="performanceView">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    Performance
+                </a>
+            </nav>
+            
+            <div class="sidebar-bottom">
+                <a href="login.html" class="sidebar-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    Log Out
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <header class="dash-header animate-fade-in">
+                <div>
+                    <h2 id="headerGreeting">Hello! 👋</h2>
+                    <p style="color: var(--text-muted); margin-top: 0.25rem;">Here's your academic summary for today.</p>
+                </div>
+                <div class="user-profile">
+                    <div class="user-info">
+                        <div class="user-name">Student</div>
+                        <div class="user-role">CS Major, 3rd Year</div>
+                    </div>
+                    <img src="https://ui-avatars.com/api/?name=Student&background=4F46E5&color=fff" alt="User" class="avatar">
+                </div>
+            </header>
+
+            <!-- Active View Container -->
+            <div id="viewsContainer">
+                
+                <!-- VIEW 1: DASHBOARD -->
+                <div id="dashboardView" class="view-section active">
+                    <!-- Stats -->
+                    <div class="stats-grid animate-fade-in" style="animation-delay: 0.1s;">
+                        <div class="stat-card">
+                            <div class="stat-icon icon-purple">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="statPending">2</div>
+                                <div class="stat-label">Pending Tasks</div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon icon-emerald">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="statCompleted">1</div>
+                                <div class="stat-label">Tasks Completed</div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card" style="border-left: 4px solid var(--danger);">
+                            <div class="stat-icon icon-orange">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="statUrgent">1</div>
+                                <div class="stat-label">Urgent Deadlines</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-grid animate-fade-in" style="animation-delay: 0.2s;">
+                        <!-- Task List -->
+                        <div class="section-card">
+                            <div class="section-header">
+                                <h3 class="section-title">Today's Tasks</h3>
+                                <button class="btn btn-primary" onclick="openModal()" style="padding: 0.5rem 1rem; font-size: 0.85rem;">+ New Task</button>
+                            </div>
+                            
+                            <div class="task-list" id="taskList">
+                                <!-- Tasks injected via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Performance Chart area -->
+                        <div class="section-card">
+                            <div class="section-header">
+                                <h3 class="section-title">Progress</h3>
+                            </div>
+                            <div style="text-align: center; padding: 1.5rem 0;">
+                                <!-- Custom CSS pie chart -->
+                                <div style="position: relative; width: 140px; height: 140px; border-radius: 50%; background: conic-gradient(var(--secondary) 33%, var(--border) 0); margin: 0 auto 1.5rem auto; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 10px rgba(0,0,0,0.05);" id="progressChart">
+                                    <div style="width: 110px; height: 110px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+                                        <span style="font-size: 1.5rem; font-weight: 700;" id="progressText">33%</span>
+                                        <span style="font-size: 0.75rem; color: var(--text-muted);">Completion</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW 2: PENDING TASKS -->
+                <div id="pendingView" class="view-section">
+                    <div class="section-card animate-fade-in">
+                        <div class="section-header">
+                            <h3 class="section-title">All Pending Tasks</h3>
+                            <button class="btn btn-primary" onclick="openModal()" style="padding: 0.5rem 1rem; font-size: 0.85rem;">+ New Task</button>
+                        </div>
+                        <div class="task-list" id="pendingTaskList">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW 3: COMPLETED TASKS -->
+                <div id="completedView" class="view-section">
+                    <div class="section-card animate-fade-in">
+                        <div class="section-header">
+                            <h3 class="section-title">Completed Work</h3>
+                        </div>
+                        <div class="task-list" id="completedTaskList">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW 4: PERFORMANCE -->
+                <div id="performanceView" class="view-section">
+                    <div class="section-card animate-fade-in">
+                        <h3 class="section-title" style="margin-bottom:1rem;">Your Performance Analytics</h3>
+                        <p style="color: var(--text-muted); margin-bottom: 2rem;">Analysis of your study habits and task completion rates.</p>
+                        
+                        <div class="grid-2">
+                            <div style="padding: 1.5rem; border: 1px solid var(--border); border-radius: var(--radius-md);">
+                                <h4 style="margin-bottom: 1rem;">Task Completion Rate</h4>
+                                <div style="height: 12px; border-radius: 6px; background: var(--border); overflow: hidden; margin-bottom: 0.5rem;">
+                                    <div style="height: 100%; width: 80%; background: var(--secondary);" id="perfBar"></div>
+                                </div>
+                                <span style="font-size: 0.85rem; color: var(--text-muted);" id="perfLabel">Most tasks completed on time.</span>
+                            </div>
+                            <div style="padding: 1.5rem; border: 1px solid var(--border); border-radius: var(--radius-md);">
+                                <h4 style="margin-bottom: 1rem;">Most Active Course</h4>
+                                <div style="font-size: 1.2rem; font-weight: 600; color: var(--primary);">Computer Science 101</div>
+                                <span style="font-size: 0.85rem; color: var(--text-muted);">14 tasks tracked so far.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div> <!-- /viewsContainer -->
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="taskModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Task</h3>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <form id="taskForm">
+                <div class="form-group">
+                    <label class="form-label">Task Title</label>
+                    <input type="text" id="tTitle" class="form-input" placeholder="e.g. Read Chapter 4" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Course Name</label>
+                    <input type="text" id="tCourse" class="form-input" placeholder="e.g. Database Systems" required>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label class="form-label">Priority</label>
+                        <select id="tPriority" class="form-input" required>
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High (Urgent)">High (Urgent)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Deadline</label>
+                        <input type="date" id="tDeadline" class="form-input" required>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                    <button type="button" class="btn btn-outline" style="flex: 1;" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Save Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Retrieve Name from localStorage
+        const savedName = localStorage.getItem('userName') || 'Alex';
+        document.getElementById('headerGreeting').innerText = `Hello, ${savedName}! 👋`;
+        document.querySelector('.user-name').innerText = savedName;
+        document.querySelector('.avatar').src = `https://ui-avatars.com/api/?name=${savedName}&background=4F46E5&color=fff`;
+
+        // Data Structure for Tasks
+        let tasks = [
+            { id: 1, title: 'Submit UI/UX Wireframes', course: 'HCI', priority: 'High (Urgent)', deadline: '2026-11-12', completed: false },
+            { id: 2, title: 'Read Chapter 4: Database Normalization', course: 'Database Systems', priority: 'Medium', deadline: '2026-11-14', completed: false },
+            { id: 3, title: 'Midterm Presentation Draft', course: 'Software Engineering', priority: 'High (Urgent)', deadline: '2026-11-10', completed: true }
+        ];
+
+        // RENDER LOGIC
+        function renderTasks() {
+            const taskList = document.getElementById('taskList');
+            const pendingList = document.getElementById('pendingTaskList');
+            const completedList = document.getElementById('completedTaskList');
+
+            let htmlAll = '';
+            let htmlPending = '';
+            let htmlCompleted = '';
+
+            let completedCount = 0;
+            let pendingCount = 0;
+            let urgentCount = 0;
+
+            tasks.forEach(t => {
+                if (t.completed) completedCount++;
+                else {
+                    pendingCount++;
+                    if(t.priority.includes('High')) urgentCount++;
+                }
+
+                // Determine badge style
+                let badgeClass = 'badge-upcoming';
+                let priorityDisplay = t.priority;
+                if (t.priority.includes('High') && !t.completed) {
+                    badgeClass = 'badge-urgent';
+                    priorityDisplay = 'Urgent';
+                }
+                if (t.completed) {
+                    badgeClass = 'badge-completed';
+                    priorityDisplay = 'Done';
+                }
+
+                const opacity = t.completed ? '0.6' : '1';
+                const textDecoration = t.completed ? 'line-through' : 'none';
+                const textColor = t.completed ? 'var(--text-muted)' : 'var(--text-main)';
+
+                const taskHTML = `
+                    <div class="task-item animate-fade-in" style="opacity: ${opacity}; margin-bottom: 0.5rem;">
+                        <div class="task-info">
+                            <input type="checkbox" class="task-checkbox" onchange="toggleTask(${t.id})" ${t.completed ? 'checked' : ''}>
+                            <div class="task-details">
+                                <div class="task-title" style="text-decoration: ${textDecoration}; color: ${textColor}">${t.title}</div>
+                                <div class="task-course" style="font-size: 0.8rem; margin-top:2px; display:flex; gap:0.5rem; color:var(--text-muted);">
+                                    <strong>${t.course}</strong> | Due: ${t.deadline}
+                                </div>
+                            </div>
+                        </div>
+                        <span class="badge ${badgeClass}">${priorityDisplay}</span>
+                    </div>
+                `;
+                
+                htmlAll += taskHTML;
+                if (t.completed) htmlCompleted += taskHTML;
+                else htmlPending += taskHTML;
+            });
+
+            // Update DOM
+            taskList.innerHTML = htmlAll || '<p style="color:var(--text-muted); padding: 1rem;">No tasks found.</p>';
+            pendingList.innerHTML = htmlPending || '<p style="color:var(--text-muted); padding: 1rem;">All caught up!</p>';
+            completedList.innerHTML = htmlCompleted || '<p style="color:var(--text-muted); padding: 1rem;">No completed tasks yet.</p>';
+
+            // Update Stats
+            document.getElementById('statPending').innerText = pendingCount;
+            document.getElementById('statCompleted').innerText = completedCount;
+            if(document.getElementById('statUrgent')) {
+                document.getElementById('statUrgent').innerText = urgentCount;
+            }
+
+            const total = tasks.length;
+            const percent = total === 0 ? 0 : Math.round((completedCount / total) * 100);
+            document.getElementById('progressText').innerText = percent + '%';
+            document.getElementById('progressChart').style.background = `conic-gradient(var(--secondary) ${percent}%, var(--border) 0)`;
+
+            document.getElementById('perfBar').style.width = percent + '%';
+            if(document.getElementById('perfLabel')){
+                document.getElementById('perfLabel').innerText = percent + '% tasks completed on time so far.';
+            }
+        }
+
+        // TOGGLE CHECKBOX
+        window.toggleTask = function(id) {
+            const idx = tasks.findIndex(t => t.id === id);
+            if(idx > -1) {
+                tasks[idx].completed = !tasks[idx].completed;
+                renderTasks();
+            }
+        }
+
+        // ADD TASK FROM MODAL
+        document.getElementById('taskForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newTask = {
+                id: Date.now(),
+                title: document.getElementById('tTitle').value,
+                course: document.getElementById('tCourse').value,
+                priority: document.getElementById('tPriority').value,
+                deadline: document.getElementById('tDeadline').value,
+                completed: false
+            };
+            tasks.unshift(newTask);
+            renderTasks();
+            closeModal();
+            e.target.reset();
+        });
+
+        // VIEW TOGGLING (SPA behavior)
+        document.querySelectorAll('.sidebar-link[data-view]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                // Update active link
+                document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                
+                // Show view
+                const viewId = link.getAttribute('data-view');
+                document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+                document.getElementById(viewId).classList.add('active');
+
+                // Update Header Mapping
+                const headerMap = {
+                    'dashboardView': `Hello, ${savedName}! 👋`,
+                    'pendingView': 'Pending Tasks',
+                    'completedView': 'Completed Work',
+                    'performanceView': 'Your Performance'
+                };
+                if(document.getElementById('headerGreeting')) {
+                    document.getElementById('headerGreeting').innerText = headerMap[viewId];
+                }
+            });
+        });
+
+        // MODAL TOGGLING
+        window.openModal = function() {
+            document.getElementById('taskModal').classList.add('active');
+        }
+        window.closeModal = function() {
+            document.getElementById('taskModal').classList.remove('active');
+        }
+
+        // Init
+        renderTasks();
+    </script>
+</body>
+</html>
